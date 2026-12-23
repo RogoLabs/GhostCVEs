@@ -144,7 +144,10 @@ def run_hunt(
     started_at = datetime.now(timezone.utc)
 
     # Initialize the pipeline orchestrator
-    orchestrator = PipelineOrchestrator(db_manager)
+    orchestrator = PipelineOrchestrator(
+        db_manager,
+        network_budget_seconds=APP_SETTINGS.network_validation_budget_seconds,
+    )
 
     dashboard.console.print()
     dashboard.console.print("[bold cyan]🔍 Starting Ghost Hunt Pipeline...[/bold cyan]")
@@ -228,6 +231,14 @@ def run_hunt(
     dashboard.console.print(f"  [cyan]Unique CVEs:[/cyan] {stats.unique_cves}")
     dashboard.console.print(f"  [cyan]Ghosts Found:[/cyan] {stats.ghosts_found}")
     dashboard.console.print(f"  [cyan]Published CVEs:[/cyan] {stats.published_found}")
+    dashboard.console.print(f"  [cyan]CVE.org Lookups:[/cyan] {stats.network_lookups}")
+    dashboard.console.print(
+        f"  [cyan]Skipped (already published/rejected):[/cyan] {stats.known_final_hits}"
+    )
+    if stats.deferred_cves > 0:
+        dashboard.console.print(
+            f"  [yellow]Deferred to next run (time budget):[/yellow] {stats.deferred_cves} CVEs"
+        )
     if stats.errors > 0:
         dashboard.console.print(f"  [yellow]Errors:[/yellow] {stats.errors}")
     dashboard.console.print()

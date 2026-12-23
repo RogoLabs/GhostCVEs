@@ -77,13 +77,15 @@ jobs:
           restore-keys: |
             cve-data-v1-
 
+      # Restore only. The database is saved by explicit steps below that run
+      # even when the hunt is cut off, so a slow run's progress isn't lost
+      # (the old post-job save was skipped on every cancelled run).
       - name: 🗄️ Restore Database Cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ghost_log.db
-          key: ghost-db-${{ hashFiles('ghost_log.db') }}-${{ github.run_id }}
+          key: ghost-db-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ghost-db-${{ hashFiles('ghost_log.db') }}-
             ghost-db-
 
       - name: 🧹 Clean Legacy GitHub Data
@@ -116,9 +118,16 @@ jobs:
 
       - name: 🔍 Run Ghost Hunt
         id: hunt
+        # Safety net under the 6h job limit; the network budget below should
+        # normally end the hunt long before this.
+        timeout-minutes: 330
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          # After this many minutes, CVEs that still need a CVE.org lookup
+          # wait for the next run (newest IDs are validated first).
+          GHOST_HUNT_NETWORK_BUDGET_MINUTES: "240"
         run: |
           set +e  # Don't fail immediately on errors
           python main.py --hunt --log-level INFO --log-file hunt.log --no-banner
@@ -132,6 +141,13 @@ jobs:
           fi
 
           exit 0  # Don't fail the workflow
+
+      - name: 💾 Save Database (after hunt)
+        if: always() && hashFiles('ghost_log.db') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ghost_log.db
+          key: ghost-db-${{ github.run_id }}-${{ github.run_attempt }}-hunt
 
       - name: 🔄 Check for Ghost Resolutions
         id: resolutions
@@ -294,6 +310,13 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: |
           python scripts/create_ghost_issues.py || echo "Issue creation completed with warnings"
+
+      - name: 💾 Save Database (final)
+        if: always() && hashFiles('ghost_log.db') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ghost_log.db
+          key: ghost-db-${{ github.run_id }}-${{ github.run_attempt }}-final
 
       - name: 📊 Workflow Health Check
         if: always()

@@ -391,6 +391,15 @@ The workflow runs automatically every 6 hours, executing the full 6-stage pipeli
 - `GITHUB_TOKEN`: Automatic (provided by Actions)
 - `CVE_ORG_API_KEY`: Optional (for higher CVE.org rate limits)
 
+### Keeping hunts under the 6-hour job limit
+
+CVE.org lookups run at 30 per minute, and the feeds mention about 15k CVEs per run (mostly the Debian Security Tracker dump). Checking all of them every run took 5.5 hours or hit the limit. Now:
+
+- CVEs already recorded as `PUBLISHED` or `REJECTED` are answered from the database with no lookup. A normal run only looks up new IDs and current ghost candidates (about 100 to 400).
+- `GHOST_HUNT_NETWORK_BUDGET_MINUTES` (240 in `hunt.yml`, unset locally means no limit): after this many minutes, CVEs that still need a lookup are left for the next run. With a budget set, the newest IDs are checked first, since they're the likeliest ghosts.
+- The workflow saves `ghost_log.db` to the Actions cache after the hunt and again at the end, even if a step fails or times out, so a slow run's progress carries over.
+- The hunt summary logs `CVE.org lookups`, `skipped as already published/rejected`, and `CVEs deferred to next run`. A run that defers CVEs is catching up, not broken.
+
 ## 📈 Database Schema V2
 
 ### cves Table (Primary CVE Tracking)

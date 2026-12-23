@@ -85,6 +85,10 @@ class PipelineStats:
         errors: Number of errors encountered
         duration_seconds: Total pipeline execution time
         started_at: Pipeline start timestamp
+        network_lookups: CVE.org lookups made this run
+        known_final_hits: Lookups skipped because the CVE was already PUBLISHED/REJECTED
+        deferred: Discoveries left for the next run once the time budget ran out
+        deferred_cves: Unique CVE IDs among the deferred discoveries
     """
     total_discoveries: int = 0
     unique_cves: int = 0
@@ -94,6 +98,19 @@ class PipelineStats:
     errors: int = 0
     duration_seconds: float = 0.0
     started_at: Optional[datetime] = None
+    network_lookups: int = 0
+    known_final_hits: int = 0
+    deferred: int = 0
+    deferred_cves: int = 0
+
+
+def _cve_sort_key(cve_id: str) -> tuple[int, int]:
+    """Sort key putting the newest CVE IDs first (highest year, then number)."""
+    try:
+        _, year, number = cve_id.upper().split("-", 2)
+        return (-int(year), -int(number))
+    except ValueError:
+        return (0, 0)
 
 
 class PipelineOrchestrator:
@@ -117,14 +134,22 @@ class PipelineOrchestrator:
         learning_system: Stage 6 - Source reliability tracker
     """
 
-    def __init__(self, db_manager: DatabaseManager) -> None:
+    def __init__(
+        self,
+        db_manager: DatabaseManager,
+        network_budget_seconds: Optional[float] = None,
+    ) -> None:
         """
         Initialize the pipeline orchestrator with all V2 components.
 
         Args:
             db_manager: Database manager instance for persistence
+            network_budget_seconds: Once a hunt has run this long, discoveries
+                that would need a CVE.org lookup are deferred to the next run.
+                None means no limit.
         """
         self.db = db_manager
+        self.network_budget_seconds = network_budget_seconds
         self.logger = logging.getLogger(f"{__name__}.{self.__class__.__name__}")
 
         # Initialize V2 pipeline components
@@ -286,6 +311,7 @@ class PipelineOrchestrator:
         """
         start_time = datetime.now(timezone.utc)
         stats = PipelineStats(started_at=start_time)
+        start_monotonic = time.monotonic()
 
         self.logger.info(
             f"Starting pipeline with {len(discovery_sources)} discovery sources"
@@ -297,8 +323,23 @@ class PipelineOrchestrator:
 
         # Track unique CVE IDs seen
         unique_cves_seen: set[str] = set()
+        deferred_cves: set[str] = set()
 
-        # Execute each discovery source
+        # CVEs already recorded as PUBLISHED/REJECTED need no CVE.org lookup.
+        # Without this, every hunt re-validated ~15k already-published CVEs at
+        # 30 req/min and ran into the 6-hour Actions limit.
+        try:
+            self.multi_source_validator.load_final_statuses(
+                self.db.get_final_registry_statuses()
+            )
+        except Exception as e:
+            self.logger.warning(f"Could not load known final statuses: {e}")
+
+        lookups_before = self.multi_source_validator.network_lookups
+        final_hits_before = self.multi_source_validator.final_status_hits
+
+        # Phase 1: run every discovery source (fast: a few seconds each)
+        all_discoveries: List[DiscoveryResult] = []
         for source in discovery_sources:
             source_start_time = time.time()
             
@@ -316,33 +357,7 @@ class PipelineOrchestrator:
                 self.logger.info(
                     f"Discovery source '{source.name}' found {len(discoveries)} CVE mentions"
                 )
-
-                # Process each discovery
-                for discovery in discoveries:
-                    stats.total_discoveries += 1
-                    unique_cves_seen.add(discovery.cve_id)
-
-                    # Process through pipeline
-                    processed = self.process_discovery(discovery)
-
-                    if processed is None:
-                        stats.errors += 1
-                        continue
-
-                    # Update statistics
-                    if processed.is_ghost:
-                        stats.ghosts_found += 1
-                    else:
-                        stats.published_found += 1
-
-                    # Track processed CVE
-                    if processed.cve_id in self._processed_cves:
-                        # Add source to existing entry
-                        existing = self._processed_cves[processed.cve_id]
-                        if discovery.source_name not in existing.sources:
-                            existing.sources.append(discovery.source_name)
-                    else:
-                        self._processed_cves[processed.cve_id] = processed
+                all_discoveries.extend(discoveries)
 
             except Exception as e:
                 # Record failed fetch
@@ -353,6 +368,75 @@ class PipelineOrchestrator:
                     exc_info=True
                 )
                 stats.errors += 1
+
+        # Phase 2: validate and record. With a time budget, go newest CVE IDs
+        # first: they're the likeliest ghosts, so if the budget runs out it's
+        # the old, almost certainly published IDs that wait for the next run.
+        if self.network_budget_seconds:
+            all_discoveries.sort(key=lambda d: _cve_sort_key(d.cve_id))
+        deadline = (
+            start_monotonic + self.network_budget_seconds
+            if self.network_budget_seconds
+            else None
+        )
+        budget_logged = False
+
+        for discovery in all_discoveries:
+            stats.total_discoveries += 1
+            unique_cves_seen.add(discovery.cve_id)
+
+            if (
+                deadline is not None
+                and time.monotonic() >= deadline
+                and self.multi_source_validator.needs_network_lookup(discovery.cve_id)
+            ):
+                if not budget_logged:
+                    self.logger.warning(
+                        "Network validation budget used up; deferring CVEs that "
+                        "need a CVE.org lookup to the next run"
+                    )
+                    budget_logged = True
+                stats.deferred += 1
+                deferred_cves.add(discovery.cve_id)
+                continue
+
+            try:
+                # Process through pipeline
+                processed = self.process_discovery(discovery)
+
+                if processed is None:
+                    stats.errors += 1
+                    continue
+
+                # Update statistics
+                if processed.is_ghost:
+                    stats.ghosts_found += 1
+                else:
+                    stats.published_found += 1
+
+                # Track processed CVE
+                if processed.cve_id in self._processed_cves:
+                    # Add source to existing entry
+                    existing = self._processed_cves[processed.cve_id]
+                    if discovery.source_name not in existing.sources:
+                        existing.sources.append(discovery.source_name)
+                else:
+                    self._processed_cves[processed.cve_id] = processed
+
+            except Exception as e:
+                self.logger.error(
+                    f"Error processing {discovery.cve_id} from '{discovery.source_name}': {e}",
+                    exc_info=True
+                )
+                stats.errors += 1
+
+        stats.network_lookups = (
+            self.multi_source_validator.network_lookups - lookups_before
+        )
+        stats.known_final_hits = (
+            self.multi_source_validator.final_status_hits - final_hits_before
+        )
+        stats.deferred_cves = len(deferred_cves)
 
         # Calculate final statistics
         stats.unique_cves = len(unique_cves_seen)
@@ -366,7 +450,10 @@ class PipelineOrchestrator:
             f"{stats.unique_cves} unique CVEs, "
             f"{stats.ghosts_found} ghosts found, "
             f"{stats.published_found} published CVEs, "
-            f"{stats.errors} errors"
+            f"{stats.errors} errors, "
+            f"{stats.network_lookups} CVE.org lookups, "
+            f"{stats.known_final_hits} skipped as already published/rejected, "
+            f"{stats.deferred_cves} CVEs deferred to next run"
         )
 
         return stats
