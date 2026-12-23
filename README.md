@@ -284,10 +284,17 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed system design.
 | Vendor | Confidence | URL |
 |--------|-----------|-----|
 | Citrix | 0.90 | support.citrix.com/securitybulletins |
-| Ivanti | 0.88 | forums.ivanti.com/s/article/SA |
+| Ivanti | 0.88 | ivanti.com/blog/topics/security-advisory/rss (see note) |
 | Palo Alto | 0.93 | security.paloaltonetworks.com |
 | Fortinet | 0.90 | fortiguard.com/psirt |
 | VMware | 0.92 | vmware.com/security/advisories |
+
+Ivanti note: the scraper reads Ivanti's "Security Advisory" blog RSS feed, which has a post for every
+Patch Tuesday and out-of-band fix with links to each advisory on hub.ivanti.com. CVE IDs come from those
+link slugs and the post text. The old forum page (forums.ivanti.com/s/topic/.../security-advisories) has
+returned 404 since Ivanti moved its forums to hub.ivanti.com, and the Hub itself renders with
+JavaScript, so it cannot be scraped with a plain HTTP request. Advisories titled "Multiple CVEs" don't name
+their IDs in the link, so those are only picked up when the post text names them.
 
 **Confidence Scoring:**
 - Initial confidence set per source type

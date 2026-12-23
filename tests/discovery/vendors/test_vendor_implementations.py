@@ -91,8 +91,50 @@ class TestCitrixScraper:
         assert len(results) == 0
 
 
+IVANTI_FEED_XML = """<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Ivanti Blog: Security Advisory</title>
+    <item>
+      <guid isPermaLink="false">53c9878d</guid>
+      <link>https://www.ivanti.com/blog/december-2026-security-update</link>
+      <category>Security Advisory</category>
+      <title>December 2026 Security Update</title>
+      <description>&lt;p&gt;Ivanti releases standard security patches on the second Tuesday.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393?language=en_US"&gt;Virtual Traffic Manager&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs?language=en_US"&gt;Ivanti ITSM&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <pubDate>Tue, 08 Dec 2026 15:11:59 Z</pubDate>
+    </item>
+    <item>
+      <link>https://www.ivanti.com/blog/may-2026-epmm-security-update</link>
+      <title>May 2026 EPMM Security Update</title>
+      <description>&lt;p&gt;We are aware of very limited exploitation of CVE-2026-6973.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://forums.ivanti.com/s/article/Security-Advisory-EPMM-CVE-2026-6973"&gt;EPMM advisory&lt;/a&gt;&lt;/p&gt;</description>
+      <pubDate>Thu, 07 May 2026 14:23:06 Z</pubDate>
+    </item>
+    <item>
+      <link>https://www.ivanti.com/blog/april-2026-security-update</link>
+      <title>April 2026 Security Update</title>
+      <description>&lt;p&gt;This month we disclose CVE-2026-1603 in Endpoint Manager. A repeat of CVE-2026-141275 is ignored.&lt;/p&gt;</description>
+      <pubDate>Tue, 14 Apr 2026 14:08:24 Z</pubDate>
+    </item>
+  </channel>
+</rss>
+"""
+
+
+def _feed_response(text, status=200):
+    response = Mock()
+    response.status_code = status
+    response.text = text
+    response.raise_for_status = Mock()
+    return response
+
+
 class TestIvantiScraper:
-    """Tests for IvantiScraper."""
+    """Tests for IvantiScraper (Ivanti blog security-advisory RSS feed)."""
 
     def test_initialization(self):
         """Test IvantiScraper initialization."""
@@ -100,42 +142,97 @@ class TestIvantiScraper:
 
         assert scraper.name == "Ivanti"
         assert scraper.source_type == SourceType.VENDOR_ADVISORY
-        assert scraper.base_url == "https://forums.ivanti.com/s/topic/0TO2J000000AP7XWAY/security-advisories"
+        assert scraper.base_url == "https://www.ivanti.com/blog/topics/security-advisory/rss"
         assert scraper.confidence == 0.88
         assert scraper.enabled is True
 
     @patch('requests.Session.get')
     def test_discover_ivanti_advisories(self, mock_get):
-        """Test discovering CVEs from Ivanti forums."""
-        mock_response = Mock()
-        mock_response.status_code = 200
-        mock_response.text = """
-        <html>
-        <body>
-            <div class="topic">
-                <h3>Security Advisory: CVE-2025-11234 - Ivanti Connect Secure</h3>
-                <p>Critical vulnerability in authentication</p>
-            </div>
-            <div class="topic">
-                <h3>CVE-2025-22456: Policy Secure Update</h3>
-                <p>Remote code execution vulnerability</p>
-            </div>
-        </body>
-        </html>
-        """
-        mock_get.return_value = mock_response
+        """CVEs come from advisory link slugs and from post text, once each."""
+        mock_get.return_value = _feed_response(IVANTI_FEED_XML)
 
         scraper = IvantiScraper()
         results = list(scraper.discover())
 
-        assert len(results) == 2
         cve_ids = [r.cve_id for r in results]
-        assert "CVE-2025-11234" in cve_ids
-        assert "CVE-2025-22456" in cve_ids
+        assert cve_ids == [
+            "CVE-2026-141275",
+            "CVE-2026-142393",
+            "CVE-2026-6973",
+            "CVE-2026-1603",
+        ]
+        mock_get.assert_called_once()
+        assert mock_get.call_args[0][0] == scraper.base_url
 
         for result in results:
             assert result.source_name == "Ivanti"
             assert result.confidence == 0.88
+            assert result.source_type == SourceType.VENDOR_ADVISORY
+
+    @patch('requests.Session.get')
+    def test_evidence_url_is_advisory_link_when_in_slug(self, mock_get):
+        """A CVE named in an advisory link points at that advisory."""
+        mock_get.return_value = _feed_response(IVANTI_FEED_XML)
+
+        by_id = {r.cve_id: r for r in IvantiScraper().discover()}
+
+        vtm = by_id["CVE-2026-141275"]
+        assert vtm.evidence_url.startswith(
+            "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-"
+        )
+        assert "December 2026 Security Update" in vtm.context
+        assert "Virtual Traffic Manager" in vtm.context
+        assert vtm.raw_data["post_url"] == (
+            "https://www.ivanti.com/blog/december-2026-security-update"
+        )
+
+        # Named in both the post text and a link: the link wins.
+        assert by_id["CVE-2026-6973"].evidence_url == (
+            "https://forums.ivanti.com/s/article/Security-Advisory-EPMM-CVE-2026-6973"
+        )
+
+    @patch('requests.Session.get')
+    def test_evidence_url_is_post_when_only_in_text(self, mock_get):
+        """A CVE named only in the post text points at the blog post."""
+        mock_get.return_value = _feed_response(IVANTI_FEED_XML)
+
+        by_id = {r.cve_id: r for r in IvantiScraper().discover()}
+
+        endpoint = by_id["CVE-2026-1603"]
+        assert endpoint.evidence_url == "https://www.ivanti.com/blog/april-2026-security-update"
+        assert "Endpoint Manager" in endpoint.context
+
+    @patch('requests.Session.get')
+    def test_multiple_cves_advisory_yields_nothing(self, mock_get):
+        """An advisory slug without IDs ("Multiple-CVEs") adds no results."""
+        feed = IVANTI_FEED_XML.split("<item>")[0] + """<item>
+      <link>https://www.ivanti.com/blog/x</link>
+      <title>Update</title>
+      <description>&lt;a href="https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"&gt;ITSM&lt;/a&gt;</description>
+    </item></channel></rss>"""
+        mock_get.return_value = _feed_response(feed)
+
+        assert list(IvantiScraper().discover()) == []
+
+    @patch('requests.Session.get')
+    def test_invalid_xml_raises_discovery_error(self, mock_get):
+        """An HTML error page instead of the feed is reported, not ignored."""
+        mock_get.return_value = _feed_response("<html><body>Access denied")
+
+        with pytest.raises(DiscoveryError):
+            list(IvantiScraper().discover())
+
+    @patch('requests.Session.get')
+    def test_http_404_raises_discovery_error(self, mock_get):
+        """A 404 (how the old forum URL failed) raises DiscoveryError."""
+        import requests
+
+        response = _feed_response("", status=404)
+        response.raise_for_status.side_effect = requests.HTTPError("404 Client Error")
+        mock_get.return_value = response
+
+        with pytest.raises(DiscoveryError):
+            list(IvantiScraper().discover())
 
 
 class TestPaloAltoScraper:
