@@ -49,7 +49,7 @@ pytest is configured in `pyproject.toml` with `addopts = "-v --cov=src --cov-rep
 
 2. **Disclosure Classification** (`src/pipeline/disclosure_classifier.py`): Determines if a CVE is publicly disclosed (PUBLIC), merely mentioned (MENTIONED_ONLY), or uncertain. Adjusts confidence by source reliability.
 
-3. **Multi-Source Validation** (`src/registry/multi_source_validator.py`): Checks CVE status via 3-tier fallback: CVE.org API → Local CVElist V5 → Local NVD JSON. Results cached for 1 hour.
+3. **Multi-Source Validation** (`src/registry/multi_source_validator.py`): Checks CVE status via known PUBLISHED/REJECTED from the DB first (no lookup), then 3-tier fallback: CVE.org API → Local CVElist V5 → Local NVD JSON. Results cached for 1 hour.
 
 4. **Ghost Analysis** (`src/pipeline/ghost_analyzer.py`): A CVE is a ghost if: disclosure=PUBLIC + validation=RESERVED/NOT_FOUND + age > 6hr grace period + avg confidence ≥ 0.60.
 
@@ -86,6 +86,7 @@ SQLite (`ghost_log.db`). Key tables: `ghost_cves`, `discovery_sources`, `source_
 - GitHub code search discovery is disabled (too much noise from fake repos)
 - 24 RSS feeds are commented out in config due to 404/403/parse errors
 - Grace period of 6 hours prevents false positives from normal CVE publication lag
+- Hunts skip CVE.org lookups for CVEs already recorded as PUBLISHED/REJECTED (`DatabaseManager.get_final_registry_statuses()` -> `MultiSourceValidator.load_final_statuses()`). Without that, ~15k lookups at 30/min ran past the 6h Actions limit. `GHOST_HUNT_NETWORK_BUDGET_MINUTES` defers remaining lookups to the next run (newest IDs first). See README "Keeping hunts under the 6-hour job limit".
 - The project targets <10% false positive rate through multi-source validation and confidence scoring
 - Large data files (`data/cvelistV5/`, `data/nvd.json`) are gitignored and cached in CI
 
