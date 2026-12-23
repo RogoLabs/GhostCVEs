@@ -7,6 +7,7 @@ fallback logic. Addresses Problem #3: "No multi-source validation."
 
 Validation Priority (authoritative → fallback):
 1. In-memory cache (1 hour TTL) - instant
+1b. Known final statuses (PUBLISHED/REJECTED loaded from the database) - instant
 2. CVE.org API (authoritative, real-time) - primary
 3. Local CVElist V5 (fast, hours old) - first fallback
 4. Local NVD JSON (comprehensive, days old) - final fallback
@@ -38,6 +39,12 @@ from src.registry.validator import ValidationResult
 
 
 logger = logging.getLogger(__name__)
+
+# Registry statuses that don't change back to RESERVED/NOT_FOUND. A CVE known
+# to be in one of these needs no further network lookups.
+FINAL_STATUSES: frozenset[CVEStatus] = frozenset(
+    {CVEStatus.PUBLISHED, CVEStatus.REJECTED}
+)
 
 
 class MultiSourceValidator:
@@ -77,6 +84,14 @@ class MultiSourceValidator:
         self._cache: dict[str, ValidationResult] = {}
         self._cache_ttl_seconds = cache_ttl_seconds
 
+        # CVE ID -> final status (PUBLISHED/REJECTED), loaded from the database
+        # at the start of a hunt and extended as CVE.org confirms more.
+        self._final_statuses: dict[str, CVEStatus] = {}
+
+        # Counters for hunt summaries
+        self.network_lookups = 0
+        self.final_status_hits = 0
+
         self.logger = logging.getLogger(f"{__name__}.{self.__class__.__name__}")
 
     def validate(self, cve_id: str, found_in_wild: bool = True) -> ValidationResult:
@@ -106,7 +121,21 @@ class MultiSourceValidator:
             self.logger.debug(f"Cache hit for {cve_id}")
             return cached
 
+        # 1b. Known final status (already PUBLISHED/REJECTED) - no lookup needed
+        final_status = self._final_statuses.get(cve_id)
+        if final_status is not None:
+            self.final_status_hits += 1
+            result = self._create_result(
+                cve_id=cve_id,
+                status=final_status,
+                found_in_wild=found_in_wild,
+                registry_source="KNOWN_FINAL",
+            )
+            self.set_cache(cve_id, result)
+            return result
+
         # 2. Try CVE.org API (primary source - authoritative)
+        self.network_lookups += 1
         cve_org_result = self.cve_org_client.validate(cve_id, found_in_wild)
 
         # If CVE.org succeeded (not ERROR), use it and cache
@@ -115,6 +144,8 @@ class MultiSourceValidator:
                 f"CVE.org returned {cve_org_result.status.value} for {cve_id}"
             )
             self.set_cache(cve_id, cve_org_result)
+            if cve_org_result.status in FINAL_STATUSES:
+                self._final_statuses[cve_id] = cve_org_result.status
             return cve_org_result
 
         # 3. CVE.org failed, fall back to local sources
@@ -143,6 +174,46 @@ class MultiSourceValidator:
         )
         self.set_cache(cve_id, not_found_result)
         return not_found_result
+
+    def load_final_statuses(self, statuses: dict[str, str]) -> int:
+        """
+        Load CVEs already known to be PUBLISHED or REJECTED.
+
+        Those CVEs are answered without a CVE.org lookup. Entries with any
+        other status are ignored, so they still get checked.
+
+        Args:
+            statuses: Mapping of CVE ID to registry status string
+
+        Returns:
+            Number of CVEs loaded
+        """
+        loaded = 0
+        for cve_id, status_str in statuses.items():
+            try:
+                status = CVEStatus(str(status_str).upper())
+            except ValueError:
+                continue
+            if status in FINAL_STATUSES:
+                self._final_statuses[cve_id.upper()] = status
+                loaded += 1
+        self.logger.info(f"Loaded {loaded} CVEs with a final registry status")
+        return loaded
+
+    def needs_network_lookup(self, cve_id: str) -> bool:
+        """
+        Tell whether validating this CVE would call CVE.org.
+
+        Args:
+            cve_id: CVE identifier
+
+        Returns:
+            False if the answer is cached or the status is known to be final
+        """
+        cve_id = cve_id.upper()
+        if cve_id in self._final_statuses:
+            return False
+        return self.get_cache(cve_id) is None
 
     def _try_local_registry(
         self, cve_id: str, found_in_wild: bool

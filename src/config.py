@@ -11,6 +11,7 @@ Author: rogolabs.net
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Final
+import os
 import re
 
 
@@ -650,6 +651,18 @@ DATABASE_CONFIG: DatabaseConfig = DatabaseConfig()
 # Application Settings
 # =============================================================================
 
+def _env_minutes(name: str) -> float | None:
+    """Read a minutes value from the environment, returned as seconds."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return None
+    try:
+        minutes = float(raw)
+    except ValueError:
+        return None
+    return minutes * 60 if minutes > 0 else None
+
+
 @dataclass
 class AppSettings:
     """General application settings."""
@@ -674,6 +687,16 @@ class AppSettings:
     
     # User Agent for HTTP requests
     user_agent: str = "GhostHunter/1.0 (rogolabs.net; CVE Research)"
+
+    # Hunt time budget for network validation (CVE.org lookups), in seconds.
+    # Once a hunt has run this long, CVEs that would need a network lookup are
+    # deferred to the next run instead of validated, so the job finishes inside
+    # the GitHub Actions 6-hour limit and saves its database. CVEs already known
+    # to be PUBLISHED/REJECTED are never deferred (they need no lookup).
+    # Override with GHOST_HUNT_NETWORK_BUDGET_MINUTES; 0 or unset = no limit.
+    network_validation_budget_seconds: float | None = field(
+        default_factory=lambda: _env_minutes("GHOST_HUNT_NETWORK_BUDGET_MINUTES")
+    )
 
 
 APP_SETTINGS: AppSettings = AppSettings()

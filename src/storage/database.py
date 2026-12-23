@@ -375,9 +375,29 @@ class DatabaseManager:
             )
         
         self.logger.debug(f"Updated CVE: {discovery.cve_id}")
-        
+
         return existing
-    
+
+    def get_final_registry_statuses(self) -> dict[str, str]:
+        """
+        Return CVEs whose recorded registry status is final.
+
+        PUBLISHED and REJECTED don't go back to RESERVED, so a CVE recorded
+        with one of them doesn't need another CVE.org lookup when it shows up
+        in a later hunt. The hunt uses this to skip those lookups.
+
+        Returns:
+            Mapping of CVE ID to registry status ("PUBLISHED" or "REJECTED")
+        """
+        final = (CVEStatus.PUBLISHED.value, CVEStatus.REJECTED.value)
+        with self.get_session() as session:
+            rows = session.execute(
+                select(GhostCVE.cve_id, GhostCVE.registry_status).where(
+                    GhostCVE.registry_status.in_(final)
+                )
+            ).all()
+        return {cve_id.upper(): status for cve_id, status in rows}
+
     def get_ghost_cves(
         self,
         limit: int | None = None,
