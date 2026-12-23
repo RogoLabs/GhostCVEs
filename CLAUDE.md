@@ -88,6 +88,7 @@ SQLite (`ghost_log.db`). Key tables: `ghost_cves`, `discovery_sources`, `source_
 - Grace period of 6 hours prevents false positives from normal CVE publication lag
 - Hunts skip CVE.org lookups for CVEs already recorded as PUBLISHED/REJECTED (`DatabaseManager.get_final_registry_statuses()` -> `MultiSourceValidator.load_final_statuses()`). Without that, ~15k lookups at 30/min ran past the 6h Actions limit. `GHOST_HUNT_NETWORK_BUDGET_MINUTES` defers remaining lookups to the next run (newest IDs first). See README "Keeping hunts under the 6-hour job limit".
 - The Ivanti scraper (`src/discovery/vendors/ivanti.py`) reads Ivanti's blog "Security Advisory" RSS feed and pulls CVE IDs from the hub.ivanti.com advisory links in each post. The old forums.ivanti.com topic page is gone (404) and hub.ivanti.com is JS-rendered, so don't point the scraper back at either.
+- CVE ID plausibility (`validate_cve_id()` in `src/config.py`) runs before validation. The embedded-year pattern check (e.g. `412026`) only applies to years with no ID cap; for capped years it rejected real six-digit IDs like `CVE-2026-120243`. When raising caps, note that newly allowed IDs each need one CVE.org lookup, so the next few hunts run to the network budget. See README "CVE ID plausibility checks".
 - The project targets <10% false positive rate through multi-source validation and confidence scoring
 - Large data files (`data/cvelistV5/`, `data/nvd.json`) are gitignored and cached in CI
 

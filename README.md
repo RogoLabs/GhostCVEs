@@ -407,6 +407,16 @@ CVE.org lookups run at 30 per minute, and the feeds mention about 15k CVEs per r
 - The workflow saves `ghost_log.db` to the Actions cache after the hunt and again at the end, even if a step fails or times out, so a slow run's progress carries over.
 - The hunt summary logs `CVE.org lookups`, `skipped as already published/rejected`, and `CVEs deferred to next run`. A run that defers CVEs is catching up, not broken.
 
+### CVE ID plausibility checks
+
+Before a mention is validated, `validate_cve_id()` in `src/config.py` drops IDs that can't be real, so junk never costs a CVE.org lookup:
+
+- Future years, years before 1999, all-zero IDs, and IDs that are one repeated digit (`CVE-2026-99999`).
+- IDs above the cap for their year: `month * max_id_per_month` (25,000) for the current year, and `max_id_by_year` for the years listed there.
+- IDs of 6+ digits with a year glued into them (`CVE-2023-412026`), but only for years with no cap. Where a cap exists it already rejects that junk, and at six-digit allocation the pattern also matched real IDs: `CVE-2026-120243` to `120247` all contain "2024" and were being rejected.
+
+Rejected IDs are logged as `Rejected implausible CVE ID` with the reason.
+
 ## 📈 Database Schema V2
 
 ### cves Table (Primary CVE Tracking)

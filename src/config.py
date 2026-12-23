@@ -65,7 +65,9 @@ class CVEValidationConfig:
     # Suspicious patterns to reject
     reject_all_zeros: bool = True          # CVE-2025-0000000
     reject_all_same_digit: bool = True     # CVE-2025-11111, CVE-2025-99999
-    reject_embedded_years: bool = True     # CVE-2025-412026 (contains "2026")
+    # CVE-2023-412026 (contains "2026"); only for years without an ID cap,
+    # see validate_cve_id()
+    reject_embedded_years: bool = True
     
     # Minimum ID (CVE IDs start at 0001 typically)
     min_id: int = 1
@@ -141,8 +143,16 @@ def validate_cve_id(cve_id: str, config: CVEValidationConfig | None = None) -> t
     if config.reject_all_same_digit and len(set(id_str)) == 1 and len(id_str) >= 4:
         return (False, f"ID {id_str} is all same digit (suspicious pattern)")
     
-    if config.reject_embedded_years:
-        # Check for embedded years like "2026" in "412026" or "3272025"
+    # Years with an ID cap: the current year (cap grows by month) and every
+    # year listed in max_id_by_year. Older years have no cap.
+    has_id_cap = year == current_year or year in config.max_id_by_year
+
+    if config.reject_embedded_years and not has_id_cap:
+        # Junk IDs like "412026" or "3272025" (a number with a year glued on).
+        # Only used for years with no ID cap: where a cap exists it already
+        # rejects those (412026 is far above any real allocation), and at
+        # today's six-digit allocation this check also hits real IDs, e.g.
+        # CVE-2026-120243..120247 all contain "2024".
         for check_year in range(2024, current_year + 2):
             year_str = str(check_year)
             # Only flag if embedded (not at start) and ID is suspiciously formed
