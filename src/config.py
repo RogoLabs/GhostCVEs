@@ -797,8 +797,10 @@ VENDOR_ENDPOINTS: Final[list[VendorEndpoint]] = [
     ),
     VendorEndpoint(
         name="Ivanti Security Advisories",
-        base_url="https://forums.ivanti.com",
-        advisory_path="/s/security-advisories",
+        # forums.ivanti.com moved to hub.ivanti.com (JS-rendered, 404 for the old
+        # topic). The blog RSS feed below is what IvantiScraper reads.
+        base_url="https://www.ivanti.com",
+        advisory_path="/blog/topics/security-advisory/rss",
         source_type="vendor_advisory"
     ),
     VendorEndpoint(
