@@ -1,18 +1,174 @@
 # Ghost CVE Report
 
-**Generated:** 2026-12-23 19:32 UTC
+**Generated:** 2026-12-24 00:18 UTC
 
 ## Summary
 
-- **Active Ghosts:** 269
-- **Total CVEs Tracked:** 23507
-- **Discovery Sources:** 27129
-- **Oldest Ghost:** CVE-2026-2046 (282 days)
+- **Active Ghosts:** 411
+- **Total CVEs Tracked:** 34134
+- **Discovery Sources:** 37893
+- **Oldest Ghost:** CVE-2026-2046 (283 days)
 
 ## Ghost CVE Registry
 
 | CVE ID | Source | First Seen | Evidence |
 |--------|--------|------------|----------|
+| CVE-2026-76814 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73144 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-111426 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115839 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108348 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-114417 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85495 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93833 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108280 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-91148 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81501 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93403 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79927 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81171 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102968 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108350 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77598 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108343 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-112818 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108342 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85559 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108275 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-97889 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115699 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-116601 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115936 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81500 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81169 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73206 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79936 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93845 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81493 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85555 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-110332 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79922 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93404 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108270 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73152 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-114419 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93842 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73146 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108347 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81495 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108281 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102971 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77590 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-104786 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79929 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108353 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79933 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108346 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-82373 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-96543 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79932 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-96544 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81494 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102977 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102973 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79934 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93835 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115696 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73151 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-90475 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-95516 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-111819 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108371 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81496 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79931 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108272 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77591 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-105516 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102975 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79935 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77589 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79924 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-110336 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-82374 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81497 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73153 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77913 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93843 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115698 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-112817 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102972 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-111860 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73154 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-110334 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77395 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79926 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-90469 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102967 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102966 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73148 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93402 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79925 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93831 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102974 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-110333 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102970 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85557 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-80220 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-112713 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93776 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77593 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79604 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-95510 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108271 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-90470 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79928 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79937 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-110335 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108277 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93844 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85218 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85556 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-84788 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81498 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73147 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-81170 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-93777 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73143 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108351 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73150 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73142 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-111857 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73145 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108273 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-102969 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-104201 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-111859 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108274 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-114418 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108282 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-116021 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-85558 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-88841 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73205 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108278 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108352 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108365 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73141 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115697 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108349 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-79923 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115790 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108276 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-94291 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108279 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108344 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-115544 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-73149 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-77592 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-105517 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-108363 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-95507 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-151663 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-155150 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
 | CVE-2026-120211 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142144 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -22,7 +178,6 @@
 | CVE-2026-124333 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-120304 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-128422 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156979 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-130882 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-131931 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-128418 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -36,7 +191,6 @@
 | CVE-2026-128421 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-141999 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-120375 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156975 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-123042 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142145 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142449 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -45,8 +199,6 @@
 | CVE-2026-132199 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142563 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-133669 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-135680 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156973 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142447 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-158424 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-146713 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -67,11 +219,8 @@
 | CVE-2026-124454 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-147193 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-138623 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156977 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156980 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-129831 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132819 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156978 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-130498 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-131961 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-120505 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -80,7 +229,6 @@
 | CVE-2026-118594 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132857 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-134878 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156972 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-129836 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-123917 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-135330 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -93,7 +241,6 @@
 | CVE-2026-132816 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-118864 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-118863 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156976 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-125636 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-130507 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-133443 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -105,21 +252,17 @@
 | CVE-2026-139815 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
 | CVE-2026-126820 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-131919 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-119151 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-129820 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132815 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-124749 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156971 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-142564 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-138643 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-134876 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-141142 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156974 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-155802 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-146717 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132999 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-146720 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-156981 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-147837 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-133668 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132821 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -135,7 +278,6 @@
 | CVE-2026-131932 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-120305 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-155562 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
-| CVE-2026-156983 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-143879 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-134879 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-132813 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -811,7 +953,7 @@
 ### CVE-2025-71414
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 104
+- **Days in Limbo:** 105
 
 **Discovery Sources:**
 
@@ -820,7 +962,7 @@
 ### CVE-2025-71415
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 104
+- **Days in Limbo:** 105
 
 **Discovery Sources:**
 
@@ -829,7 +971,7 @@
 ### CVE-2025-71416
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 104
+- **Days in Limbo:** 105
 
 **Discovery Sources:**
 
@@ -947,7 +1089,7 @@
 ### CVE-2026-19911
 
 - **First Seen:** 2026-08-14
-- **Days in Limbo:** 131
+- **Days in Limbo:** 132
 
 **Discovery Sources:**
 
@@ -1094,7 +1236,7 @@
 ### CVE-2025-71387
 
 - **First Seen:** 2026-07-29
-- **Days in Limbo:** 147
+- **Days in Limbo:** 148
 
 **Discovery Sources:**
 
@@ -1103,7 +1245,7 @@
 ### CVE-2025-71386
 
 - **First Seen:** 2026-07-29
-- **Days in Limbo:** 147
+- **Days in Limbo:** 148
 
 **Discovery Sources:**
 
@@ -1245,7 +1387,7 @@
 ### CVE-2026-2046
 
 - **First Seen:** 2026-03-16
-- **Days in Limbo:** 282
+- **Days in Limbo:** 283
 
 **Discovery Sources:**
 
