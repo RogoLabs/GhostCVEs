@@ -1,24 +1,23 @@
 # Ghost CVE Report
 
-**Generated:** 2026-12-27 12:47 UTC
+**Generated:** 2026-12-29 14:50 UTC
 
 ## Summary
 
-- **Active Ghosts:** 426
-- **Total CVEs Tracked:** 36597
-- **Discovery Sources:** 40412
-- **Oldest Ghost:** CVE-2026-2046 (286 days)
+- **Active Ghosts:** 423
+- **Total CVEs Tracked:** 37013
+- **Discovery Sources:** 40868
+- **Oldest Ghost:** CVE-2026-2046 (288 days)
 
 ## Ghost CVE Registry
 
 | CVE ID | Source | First Seen | Evidence |
 |--------|--------|------------|----------|
-| CVE-2026-147699 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1348) |
-| CVE-2026-145781 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1347) |
-| CVE-2026-133125 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1346) |
-| CVE-2026-124322 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1345) |
-| CVE-2026-120321 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1344) |
-| CVE-2026-113878 | OSS Security | 2026-12-26 | [Link](https://seclists.org/oss-sec/2026/q4/1343) |
+| CVE-2026-161219 | Debian Security Tracker | 2026-12-29 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-120599 | Debian Security Tracker | 2026-12-29 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-16625 | Debian Security Tracker | 2026-12-29 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-120600 | Debian Security Tracker | 2026-12-29 | [Link](https://security-tracker.debian.org/tracker/data/json) |
+| CVE-2026-146961 | OSS Security | 2026-12-28 | [Link](https://seclists.org/oss-sec/2026/q4/1371) |
 | CVE-2026-151657 | Red Hat Security Data | 2026-12-25 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
 | CVE-2026-69176 | Debian Security Tracker | 2026-12-25 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-68546 | Debian Security Tracker | 2026-12-25 | [Link](https://security-tracker.debian.org/tracker/data/json) |
@@ -257,7 +256,6 @@
 | CVE-2026-129836 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-123917 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-135330 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-145740 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
 | CVE-2026-135062 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-148826 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-136225 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
@@ -268,7 +266,6 @@
 | CVE-2026-133443 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-130506 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-131937 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
-| CVE-2026-144710 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
 | CVE-2026-118861 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-130883 | Debian Security Tracker | 2026-12-23 | [Link](https://security-tracker.debian.org/tracker/data/json) |
 | CVE-2026-139815 | Red Hat Security Data | 2026-12-23 | [Link](https://access.redhat.com/hydra/rest/securitydata/cve.json) |
@@ -445,7 +442,7 @@
 ### CVE-2026-12933
 
 - **First Seen:** 2026-11-13
-- **Days in Limbo:** 43
+- **Days in Limbo:** 46
 
 **Discovery Sources:**
 
@@ -454,7 +451,7 @@
 ### CVE-2026-54883
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -463,7 +460,7 @@
 ### CVE-2026-54880
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -472,7 +469,7 @@
 ### CVE-2026-54882
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -481,7 +478,7 @@
 ### CVE-2026-54879
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -490,7 +487,7 @@
 ### CVE-2026-18375
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -499,7 +496,7 @@
 ### CVE-2026-54881
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -508,7 +505,7 @@
 ### CVE-2026-54878
 
 - **First Seen:** 2026-11-05
-- **Days in Limbo:** 51
+- **Days in Limbo:** 54
 
 **Discovery Sources:**
 
@@ -517,7 +514,7 @@
 ### CVE-2026-54441
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -526,7 +523,7 @@
 ### CVE-2026-52069
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -535,7 +532,7 @@
 ### CVE-2026-52057
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -544,7 +541,7 @@
 ### CVE-2026-52071
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -553,7 +550,7 @@
 ### CVE-2026-52054
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -562,7 +559,7 @@
 ### CVE-2026-50581
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -571,7 +568,7 @@
 ### CVE-2026-52061
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -580,7 +577,7 @@
 ### CVE-2026-52066
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -589,7 +586,7 @@
 ### CVE-2026-52053
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -598,7 +595,7 @@
 ### CVE-2026-52048
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -607,7 +604,7 @@
 ### CVE-2026-50580
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -616,7 +613,7 @@
 ### CVE-2026-52062
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -625,7 +622,7 @@
 ### CVE-2026-52073
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -634,7 +631,7 @@
 ### CVE-2026-52070
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -643,7 +640,7 @@
 ### CVE-2026-52079
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -652,7 +649,7 @@
 ### CVE-2026-52058
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -661,7 +658,7 @@
 ### CVE-2026-52059
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -670,7 +667,7 @@
 ### CVE-2026-52068
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -679,7 +676,7 @@
 ### CVE-2026-52064
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -688,7 +685,7 @@
 ### CVE-2026-50579
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -697,7 +694,7 @@
 ### CVE-2026-52078
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -706,7 +703,7 @@
 ### CVE-2026-52056
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -715,7 +712,7 @@
 ### CVE-2026-52060
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -724,7 +721,7 @@
 ### CVE-2026-52717
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -733,7 +730,7 @@
 ### CVE-2026-52065
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -742,7 +739,7 @@
 ### CVE-2026-54435
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -751,7 +748,7 @@
 ### CVE-2026-50588
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -760,7 +757,7 @@
 ### CVE-2026-52047
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -769,7 +766,7 @@
 ### CVE-2026-52050
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -778,7 +775,7 @@
 ### CVE-2026-52076
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -787,7 +784,7 @@
 ### CVE-2026-50584
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -796,7 +793,7 @@
 ### CVE-2026-50640
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -805,7 +802,7 @@
 ### CVE-2026-50585
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -814,7 +811,7 @@
 ### CVE-2026-50587
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -823,7 +820,7 @@
 ### CVE-2026-52067
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -832,7 +829,7 @@
 ### CVE-2026-52072
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -841,7 +838,7 @@
 ### CVE-2026-52682
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -850,7 +847,7 @@
 ### CVE-2026-50713
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -859,7 +856,7 @@
 ### CVE-2026-52075
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -868,7 +865,7 @@
 ### CVE-2026-52051
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -877,7 +874,7 @@
 ### CVE-2026-50586
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -886,7 +883,7 @@
 ### CVE-2026-50583
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -895,7 +892,7 @@
 ### CVE-2026-52052
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -904,7 +901,7 @@
 ### CVE-2026-52055
 
 - **First Seen:** 2026-11-03
-- **Days in Limbo:** 53
+- **Days in Limbo:** 56
 
 **Discovery Sources:**
 
@@ -913,7 +910,7 @@
 ### CVE-2026-7180
 
 - **First Seen:** 2026-10-29
-- **Days in Limbo:** 59
+- **Days in Limbo:** 61
 
 **Discovery Sources:**
 
@@ -922,7 +919,7 @@
 ### CVE-2026-46675
 
 - **First Seen:** 2026-10-11
-- **Days in Limbo:** 77
+- **Days in Limbo:** 79
 
 **Discovery Sources:**
 
@@ -932,7 +929,7 @@
 ### CVE-2026-49275
 
 - **First Seen:** 2026-10-11
-- **Days in Limbo:** 77
+- **Days in Limbo:** 79
 
 **Discovery Sources:**
 
@@ -941,7 +938,7 @@
 ### CVE-2026-46626
 
 - **First Seen:** 2026-10-11
-- **Days in Limbo:** 77
+- **Days in Limbo:** 79
 
 **Discovery Sources:**
 
@@ -950,7 +947,7 @@
 ### CVE-2026-49300
 
 - **First Seen:** 2026-10-11
-- **Days in Limbo:** 77
+- **Days in Limbo:** 79
 
 **Discovery Sources:**
 
@@ -959,7 +956,7 @@
 ### CVE-2026-42394
 
 - **First Seen:** 2026-09-25
-- **Days in Limbo:** 93
+- **Days in Limbo:** 95
 
 **Discovery Sources:**
 
@@ -968,7 +965,7 @@
 ### CVE-2025-71414
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 108
+- **Days in Limbo:** 110
 
 **Discovery Sources:**
 
@@ -977,7 +974,7 @@
 ### CVE-2025-71415
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 108
+- **Days in Limbo:** 110
 
 **Discovery Sources:**
 
@@ -986,7 +983,7 @@
 ### CVE-2025-71416
 
 - **First Seen:** 2026-09-10
-- **Days in Limbo:** 108
+- **Days in Limbo:** 110
 
 **Discovery Sources:**
 
@@ -995,7 +992,7 @@
 ### CVE-2026-8341
 
 - **First Seen:** 2026-09-03
-- **Days in Limbo:** 115
+- **Days in Limbo:** 117
 
 **Discovery Sources:**
 
@@ -1004,7 +1001,7 @@
 ### CVE-2025-26843
 
 - **First Seen:** 2026-09-03
-- **Days in Limbo:** 115
+- **Days in Limbo:** 117
 
 **Discovery Sources:**
 
@@ -1013,7 +1010,7 @@
 ### CVE-2026-16658
 
 - **First Seen:** 2026-09-01
-- **Days in Limbo:** 116
+- **Days in Limbo:** 118
 
 **Discovery Sources:**
 
@@ -1023,7 +1020,7 @@
 ### CVE-2026-42783
 
 - **First Seen:** 2026-09-01
-- **Days in Limbo:** 117
+- **Days in Limbo:** 119
 
 **Discovery Sources:**
 
@@ -1032,7 +1029,7 @@
 ### CVE-2025-70291
 
 - **First Seen:** 2026-08-29
-- **Days in Limbo:** 120
+- **Days in Limbo:** 122
 
 **Discovery Sources:**
 
@@ -1044,7 +1041,7 @@
 ### CVE-2025-70292
 
 - **First Seen:** 2026-08-29
-- **Days in Limbo:** 120
+- **Days in Limbo:** 122
 
 **Discovery Sources:**
 
@@ -1056,7 +1053,7 @@
 ### CVE-2026-18724
 
 - **First Seen:** 2026-08-15
-- **Days in Limbo:** 134
+- **Days in Limbo:** 136
 
 **Discovery Sources:**
 
@@ -1066,7 +1063,7 @@
 ### CVE-2026-18725
 
 - **First Seen:** 2026-08-15
-- **Days in Limbo:** 134
+- **Days in Limbo:** 136
 
 **Discovery Sources:**
 
@@ -1076,7 +1073,7 @@
 ### CVE-2026-12841
 
 - **First Seen:** 2026-08-15
-- **Days in Limbo:** 134
+- **Days in Limbo:** 136
 
 **Discovery Sources:**
 
@@ -1085,7 +1082,7 @@
 ### CVE-2026-12876
 
 - **First Seen:** 2026-08-15
-- **Days in Limbo:** 134
+- **Days in Limbo:** 136
 
 **Discovery Sources:**
 
@@ -1094,7 +1091,7 @@
 ### CVE-2026-19720
 
 - **First Seen:** 2026-08-15
-- **Days in Limbo:** 134
+- **Days in Limbo:** 136
 
 **Discovery Sources:**
 
@@ -1104,7 +1101,7 @@
 ### CVE-2026-19911
 
 - **First Seen:** 2026-08-14
-- **Days in Limbo:** 135
+- **Days in Limbo:** 137
 
 **Discovery Sources:**
 
@@ -1113,7 +1110,7 @@
 ### CVE-2026-22020
 
 - **First Seen:** 2026-08-03
-- **Days in Limbo:** 146
+- **Days in Limbo:** 148
 
 **Discovery Sources:**
 
@@ -1122,7 +1119,7 @@
 ### CVE-2026-3890
 
 - **First Seen:** 2026-08-03
-- **Days in Limbo:** 146
+- **Days in Limbo:** 148
 
 **Discovery Sources:**
 
@@ -1131,7 +1128,7 @@
 ### CVE-2026-36849
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1140,7 +1137,7 @@
 ### CVE-2026-35332
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1149,7 +1146,7 @@
 ### CVE-2026-35336
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1158,7 +1155,7 @@
 ### CVE-2026-39043
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1167,7 +1164,7 @@
 ### CVE-2026-39044
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1176,7 +1173,7 @@
 ### CVE-2026-35334
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1185,7 +1182,7 @@
 ### CVE-2026-35329
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1194,7 +1191,7 @@
 ### CVE-2026-35330
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1203,7 +1200,7 @@
 ### CVE-2026-35328
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1212,7 +1209,7 @@
 ### CVE-2026-35331
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1221,7 +1218,7 @@
 ### CVE-2026-35333
 
 - **First Seen:** 2026-08-01
-- **Days in Limbo:** 148
+- **Days in Limbo:** 150
 
 **Discovery Sources:**
 
@@ -1230,7 +1227,7 @@
 ### CVE-2026-9672
 
 - **First Seen:** 2026-07-31
-- **Days in Limbo:** 149
+- **Days in Limbo:** 151
 
 **Discovery Sources:**
 
@@ -1240,7 +1237,7 @@
 ### CVE-2026-6949
 
 - **First Seen:** 2026-07-29
-- **Days in Limbo:** 151
+- **Days in Limbo:** 153
 
 **Discovery Sources:**
 
@@ -1251,7 +1248,7 @@
 ### CVE-2025-71387
 
 - **First Seen:** 2026-07-29
-- **Days in Limbo:** 151
+- **Days in Limbo:** 153
 
 **Discovery Sources:**
 
@@ -1260,7 +1257,7 @@
 ### CVE-2025-71386
 
 - **First Seen:** 2026-07-29
-- **Days in Limbo:** 151
+- **Days in Limbo:** 153
 
 **Discovery Sources:**
 
@@ -1269,7 +1266,7 @@
 ### CVE-2026-9238
 
 - **First Seen:** 2026-07-27
-- **Days in Limbo:** 153
+- **Days in Limbo:** 155
 
 **Discovery Sources:**
 
@@ -1278,7 +1275,7 @@
 ### CVE-2026-8348
 
 - **First Seen:** 2026-07-27
-- **Days in Limbo:** 153
+- **Days in Limbo:** 155
 
 **Discovery Sources:**
 
@@ -1287,7 +1284,7 @@
 ### CVE-2026-16566
 
 - **First Seen:** 2026-07-23
-- **Days in Limbo:** 157
+- **Days in Limbo:** 159
 
 **Discovery Sources:**
 
@@ -1297,7 +1294,7 @@
 ### CVE-2026-12184
 
 - **First Seen:** 2026-07-05
-- **Days in Limbo:** 175
+- **Days in Limbo:** 177
 
 **Discovery Sources:**
 
@@ -1306,7 +1303,7 @@
 ### CVE-2025-59490
 
 - **First Seen:** 2026-07-03
-- **Days in Limbo:** 177
+- **Days in Limbo:** 179
 
 **Discovery Sources:**
 
@@ -1315,7 +1312,7 @@
 ### CVE-2026-3836
 
 - **First Seen:** 2026-07-03
-- **Days in Limbo:** 177
+- **Days in Limbo:** 179
 
 **Discovery Sources:**
 
@@ -1324,7 +1321,7 @@
 ### CVE-2026-3312
 
 - **First Seen:** 2026-07-03
-- **Days in Limbo:** 177
+- **Days in Limbo:** 179
 
 **Discovery Sources:**
 
@@ -1333,7 +1330,7 @@
 ### CVE-2026-12893
 
 - **First Seen:** 2026-07-01
-- **Days in Limbo:** 179
+- **Days in Limbo:** 181
 
 **Discovery Sources:**
 
@@ -1343,7 +1340,7 @@
 ### CVE-2026-13606
 
 - **First Seen:** 2026-07-01
-- **Days in Limbo:** 179
+- **Days in Limbo:** 181
 
 **Discovery Sources:**
 
@@ -1353,7 +1350,7 @@
 ### CVE-2026-13324
 
 - **First Seen:** 2026-06-27
-- **Days in Limbo:** 183
+- **Days in Limbo:** 185
 
 **Discovery Sources:**
 
@@ -1363,7 +1360,7 @@
 ### CVE-2025-41741
 
 - **First Seen:** 2026-06-21
-- **Days in Limbo:** 189
+- **Days in Limbo:** 191
 
 **Discovery Sources:**
 
@@ -1372,7 +1369,7 @@
 ### CVE-2025-55662
 
 - **First Seen:** 2026-06-15
-- **Days in Limbo:** 195
+- **Days in Limbo:** 197
 
 **Discovery Sources:**
 
@@ -1382,7 +1379,7 @@
 ### CVE-2026-11053
 
 - **First Seen:** 2026-06-09
-- **Days in Limbo:** 201
+- **Days in Limbo:** 203
 
 **Discovery Sources:**
 
@@ -1392,7 +1389,7 @@
 ### CVE-2026-11099
 
 - **First Seen:** 2026-06-09
-- **Days in Limbo:** 201
+- **Days in Limbo:** 203
 
 **Discovery Sources:**
 
@@ -1402,7 +1399,7 @@
 ### CVE-2026-2046
 
 - **First Seen:** 2026-03-16
-- **Days in Limbo:** 286
+- **Days in Limbo:** 288
 
 **Discovery Sources:**
 
